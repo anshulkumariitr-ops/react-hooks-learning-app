@@ -1,26 +1,213 @@
-@import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 30px 15px;
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+.container {
+  max-width: 750px;
+  margin: 30px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.header h1 {
+  color: #2563eb;
+  font-size: 32px;
+}
+
+.header p {
+  color: #64748b;
+}
+
+.summary {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.summary-card {
+  flex: 1;
+  padding: 15px;
+  text-align: center;
+  background: #eff6ff;
+  border-radius: 10px;
+}
+
+.summary-card h2 {
+  color: #2563eb;
+  margin: 5px;
+  font-size: 28px;
+}
+
+.summary-card p {
+  margin: 5px;
+  color: #64748b;
+}
+
+.task-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.task-form input,
+.search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 15px;
+}
+
+button {
+  border: none;
+  border-radius: 7px;
+  padding: 10px 14px;
+  cursor: pointer;
+  color: white;
+}
+
+.add-button {
+  background: #2563eb;
+}
+
+.cancel-button {
+  background: #64748b;
+}
+
+.search-input {
+  width: 100%;
+  margin: 10px 0 15px;
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.filters button {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.filters button.active {
+  background: #2563eb;
+  color: white;
+}
+
+.task-section h2 {
+  margin-bottom: 15px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 5px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.task-item span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.task-item .completed {
+  text-decoration: line-through;
+  color: #94a3b8;
+}
+
+.edit-button {
+  background: #f59e0b;
+}
+
+.delete-button {
+  background: #dc2626;
+}
+
+.empty-message {
+  text-align: center;
+  padding: 20px;
+  color: #64748b;
+}
+
+.clear-button {
+  margin-top: 20px;
+  background: #dc2626;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+@media (max-width: 550px) {
+  .container {
+    padding: 18px;
+  }
+
+  .summary {
+    gap: 7px;
+  }
+
+  .summary-card {
+    padding: 10px 5px;
+  }
+
+  .summary-card p {
+    font-size: 12px;
+  }
+
+  .task-form {
+    flex-wrap: wrap;
+  }
+
+  .task-form input {
+    flex-basis: 100%;
+  }
+
+  .task-item {
+    flex-wrap: wrap;
+  }
+}
+
+/* Student Counter App Styling */
+
+main button {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  margin: 8px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+main button:hover {
+  background-color: #1d4ed8;
+}
+
+main h1 {
+  color: #1e293b;
+}
+
+main h2 {
+  color: #2563eb;
 }
