@@ -119,7 +119,7 @@ export default function TodoApp() {
         {/* Navigation button */}
         <div className="mb-6 flex justify-end">
           <Link
-            href="/Aniket"
+            href="/aniket"
             className="rounded-lg bg-purple-600 px-5 py-3 font-semibold text-white hover:bg-purple-700"
           >
             Go to Aniket Page →
@@ -127,7 +127,7 @@ export default function TodoApp() {
         </div>
 
         <h1 className="mb-2 text-center text-3xl font-bold text-blue-700">
-          My To-Do Application
+          My Improved To-Do Application
         </h1>
 
         <p className="mb-6 text-center text-slate-500">
