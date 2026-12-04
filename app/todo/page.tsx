@@ -1,6 +1,7 @@
 
 "use client";
 
+import Link from "next/link";
 import { useState, useEffect, useMemo, useRef } from "react";
 
 type Task = {
@@ -16,22 +17,31 @@ export default function TodoApp() {
   const [priority, setPriority] = useState("Medium");
   const [filter, setFilter] = useState("All");
   const [search, setSearch] = useState("");
+  const [loaded, setLoaded] = useState(false);
 
   const inputRef = useRef<HTMLInputElement>(null);
 
-  // Load saved tasks
+  // Load saved tasks from localStorage
   useEffect(() => {
-    const savedTasks = localStorage.getItem("my-tasks");
+    try {
+      const savedTasks = localStorage.getItem("my-tasks");
 
-    if (savedTasks) {
-      setTasks(JSON.parse(savedTasks));
+      if (savedTasks) {
+        setTasks(JSON.parse(savedTasks));
+      }
+    } catch {
+      console.error("Could not load saved tasks.");
     }
+
+    setLoaded(true);
   }, []);
 
-  // Save tasks whenever they change
+  // Save tasks after they have loaded
   useEffect(() => {
-    localStorage.setItem("my-tasks", JSON.stringify(tasks));
-  }, [tasks]);
+    if (loaded) {
+      localStorage.setItem("my-tasks", JSON.stringify(tasks));
+    }
+  }, [tasks, loaded]);
 
   // Add task
   function addTask() {
@@ -39,8 +49,8 @@ export default function TodoApp() {
 
     const newTask: Task = {
       id: Date.now(),
-      title: task,
-      priority: priority,
+      title: task.trim(),
+      priority,
       completed: false,
     };
 
@@ -106,6 +116,16 @@ export default function TodoApp() {
     <main className="min-h-screen bg-slate-100 p-6">
       <div className="mx-auto max-w-3xl rounded-2xl bg-white p-6 shadow-lg">
 
+        {/* Navigation button */}
+        <div className="mb-6 flex justify-end">
+          <Link
+            href="/Aniket"
+            className="rounded-lg bg-purple-600 px-5 py-3 font-semibold text-white hover:bg-purple-700"
+          >
+            Go to Aniket Page →
+          </Link>
+        </div>
+
         <h1 className="mb-2 text-center text-3xl font-bold text-blue-700">
           My To-Do Application
         </h1>
@@ -117,9 +137,7 @@ export default function TodoApp() {
         {/* Dashboard */}
         <div className="mb-6 grid grid-cols-3 gap-3 text-center">
           <div className="rounded-lg bg-blue-50 p-4">
-            <h2 className="text-2xl font-bold">
-              {tasks.length}
-            </h2>
+            <h2 className="text-2xl font-bold">{tasks.length}</h2>
             <p>Total</p>
           </div>
 
@@ -164,7 +182,7 @@ export default function TodoApp() {
 
             <button
               onClick={addTask}
-              className="flex-1 rounded-lg bg-blue-600 p-3 font-semibold text-white"
+              className="flex-1 rounded-lg bg-blue-600 p-3 font-semibold text-white hover:bg-blue-700"
             >
               + Add Task
             </button>
@@ -211,21 +229,25 @@ export default function TodoApp() {
                 />
 
                 <div>
-                  <p className={`font-semibold ${
-                    item.completed
-                      ? "text-slate-400 line-through"
-                      : ""
-                  }`}>
+                  <p
+                    className={`font-semibold ${
+                      item.completed
+                        ? "text-slate-400 line-through"
+                        : ""
+                    }`}
+                  >
                     {item.title}
                   </p>
 
-                  <span className={`text-xs font-bold ${
-                    item.priority === "High"
-                      ? "text-red-600"
-                      : item.priority === "Medium"
-                      ? "text-orange-500"
-                      : "text-green-600"
-                  }`}>
+                  <span
+                    className={`text-xs font-bold ${
+                      item.priority === "High"
+                        ? "text-red-600"
+                        : item.priority === "Medium"
+                        ? "text-orange-500"
+                        : "text-green-600"
+                    }`}
+                  >
                     {item.priority} Priority
                   </span>
                 </div>
@@ -255,7 +277,6 @@ export default function TodoApp() {
             </p>
           )}
         </div>
-
       </div>
     </main>
   );
